@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 2 | AAVISHKAAR 2026</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="solo-page">
+
+    <a href="javascript:history.back()" class="back-btn">← Back</a>
+
+    <header class="simple-header">
+        <div class="college-block">
+            <h3>Vel Tech High Tech</h3>
+            <p>Dr. Rangarajan Dr. Sakunthala Engineering College</p>
+            <span>An Autonomous Institution</span>
+        </div>
+        <div class="fest-title">
+            aavishkaar-2026
+        </div>
+    </header>
+
+    <!-- ================= DAY 2 CONTENT ================= -->
+    <section class="event-detail event-ref-page">
+
+        <!-- PAGE TITLE -->
+        <h1 class="event-title animate-item">Culturals – Day 2</h1>
+
+        <!-- DESCRIPTION -->
+        <p class="event-description animate-item">
+            Wrap up AAVISHKAAR 2026 in style! Day 2 brings the most energetic and
+            crowd-pleasing events to the stage — from creative corporate walks to
+            vibrant stalls buzzing with food, fun, and talent.
+            <br><br>
+            Join us at Aavishkaar-2026 and let your creativity and passion shine!
+        </p>
+
+        <!-- ================= FACULTY COORDINATORS ================= -->
+        <h2 class="section-title animate-item">Faculty Coordinator</h2>
+
+        <div class="coordinator-grid">
+
+            <div class="coordinator-card glow-box animate-item">
+                <h3>Dr. M. Gopinath</h3>
+                <p>Dean – Cultural Clubs &amp; Activities (CCA)</p>
+                <p class="phone">9994041130</p>
+            </div>
+
+            <div class="coordinator-card glow-box animate-item">
+                <h3>Dr. D.S. Manoj Kumar</h3>
+                <p>Head – AIML</p>
+            </div>
+
+            <div class="coordinator-card glow-box animate-item">
+                <h3>Mrs. L. Geetha</h3>
+                <p>Head – AI &amp; DS</p>
+            </div>
+
+        </div>
+
+        <!-- ================= STUDENT COORDINATORS ================= -->
+        <h2 class="section-title animate-item">Student Coordinator</h2>
+
+        <div class="coordinator-grid">
+            <div class="coordinator-card glow-box animate-item">Student Coordinator 1</div>
+            <div class="coordinator-card glow-box animate-item">Student Coordinator 2</div>
+            <div class="coordinator-card glow-box animate-item">Student Coordinator 3</div>
+            <div class="coordinator-card glow-box animate-item">Student Coordinator 4</div>
+        </div>
+
+        <!-- ================= OUR EVENTS ================= -->
+        <h2 class="section-title animate-item">Our Events</h2>
+
+        <!-- ================= SOLO EVENTS ================= -->
+        <h3 class="event-subtitle animate-item">Solo Events</h3>
+
+        <div class="events-grid triple animate-item">
+
+            <a href="stall.html" class="event-card-link">
+                <div class="event-card">
+                    <img src="images/stall1.png" alt="Stall">
+                    <h3 class="event-name">Stall</h3>
+                </div>
+            </a>
+
+            <a href="ramp-walk.html" class="event-card-link">
+                <div class="event-card">
+                    <img src="images/ramp-walk1.jpg" alt="Corporate Walk">
+                    <h3 class="event-name">Corporate Walk</h3>
+                </div>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <div class="solo-footer">
+
+        <div class="solo-footer-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+
+        <p><strong>Contact:</strong> <a href="mailto:aavishkaar@velhightech.com"
+                style="color:#ffd700; text-decoration:none;">aavishkaar@velhightech.com</a></p>
+
+        <p>
+            <strong>Address:</strong>
+            60, Avadi-Vel Tech Road, Vel Nagar, Avadi,
+            Chennai, Tamil Nadu 600062
+        </p>
+
+    </div>
+
+    <!-- ================= SCROLL ANIMATION SCRIPT ================= -->
+    <script>
+        const animatedItems = document.querySelectorAll('.animate-item');
+
+        const observer = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.15 }
+        );
+
+        animatedItems.forEach(item => observer.observe(item));
+    </script>
+
+</body>
+
+</html>

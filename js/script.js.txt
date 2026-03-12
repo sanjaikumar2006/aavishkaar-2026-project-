@@ -1,0 +1,63 @@
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+
+const imgs=document.querySelectorAll(".gallery-grid img");
+const lightbox=document.getElementById("lightbox");
+const lightboxImg=document.getElementById("lightboxImage");
+const bg=document.getElementById("lightboxBg");
+const prev=document.getElementById("prev");
+const next=document.getElementById("next");
+const closeBtn=document.getElementById("closeBtn");
+
+let index=0;
+
+function openLightbox(i){
+  index=i;
+  const src=imgs[index].src;
+
+  lightboxImg.src=src;
+
+  /* 🔥 THIS IS THE KEY LINE */
+  bg.style.backgroundImage=`url('${src}')`;
+
+  lightbox.style.display="flex";
+}
+
+function showNext(){
+  index=(index+1)%imgs.length;
+  openLightbox(index);
+}
+
+function showPrev(){
+  index=(index-1+imgs.length)%imgs.length;
+  openLightbox(index);
+}
+
+imgs.forEach((img,i)=>{
+  img.addEventListener("click",()=>openLightbox(i));
+});
+
+next.onclick=showNext;
+prev.onclick=showPrev;
+
+closeBtn.onclick=()=>lightbox.style.display="none";
+
+document.addEventListener("keydown",(e)=>{
+  if(e.key==="Escape") lightbox.style.display="none";
+  if(e.key==="ArrowRight") showNext();
+  if(e.key==="ArrowLeft") showPrev();
+});
+
+});
+</script>
+function openPromo(){
+  document.getElementById("promoModal").style.display="block";
+  document.getElementById("promoVideo").play();
+}
+
+function closePromo(){
+  const v=document.getElementById("promoVideo");
+  v.pause();
+  v.currentTime=0;
+  document.getElementById("promoModal").style.display="none";
+}

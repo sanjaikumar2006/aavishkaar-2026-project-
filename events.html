@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events | AAVISHKAAR 2026</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= LOADER ================= -->
+<div id="loader">
+  <div class="spinner"></div>
+  <p>Loading Event...</p>
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div id="content" style="display:none;">
+
+  <!-- EVENTS BACKGROUND VIDEO -->
+  <div class="video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="videos/bluebg.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="bg-overlay"></div>
+
+  <a href="index.html" class="back-btn">← Back</a>
+
+  <section class="events">
+
+    <!-- ========= OUR EVENTS ========= -->
+    <div class="title" data-aos="fade-up">
+      <h2>Our Events</h2>
+      <p class="section-line">
+        A vibrant lineup of cultural and fun-filled events designed to celebrate creativity, talent, and teamwork.
+      </p>
+    </div>
+
+    <!-- ================= DAY 1 ================= -->
+    <div class="day-header" data-aos="fade-up">
+      <span class="day-icon">📅</span>
+      <h3>Day 1 – Cultural Events</h3>
+    </div>
+
+    <p class="day-line">
+      Kickstart AAVISHKAAR with energetic performances and engaging events that highlight individual and group talents.
+    </p>
+
+    <a href="solo-dance.html" class="event-row" data-aos="fade-right">
+      <img src="images/solo-dance1.JPG">
+      <div class="info">
+        <h3>Solo Dance</h3>
+        <p class="event-line">
+          Express your passion, rhythm, and confidence as a solo performer and let your moves speak.
+        </p>
+      </div>
+    </a>
+
+    <a href="photography.html" class="event-row" data-aos="fade-right">
+      <img src="images/photography1.jpg">
+      <div class="info">
+        <h3>Photography</h3>
+        <p class="event-line">
+          Capture moments, emotions, and stories through your lens with creativity and vision.
+        </p>
+      </div>
+    </a>
+
+    <a href="haunt-hunt.html" class="event-row" data-aos="fade-right">
+      <img src="images/haunt-hunt1.png">
+      <div class="info">
+        <h3>Haunt & Hunt</h3>
+        <p class="event-line">
+          Solve clues, explore mysteries, and test your observation skills in this thrilling hunt.
+        </p>
+      </div>
+    </a>
+
+    <!-- DUO EVENTS -->
+    <div class="title" data-aos="fade-up">
+      <h4>Duo Events</h4>
+    </div>
+
+    <a href="connexions.html" class="event-row" data-aos="fade-left">
+      <img src="images/connections1.png">
+      <div class="info">
+        <h3>Connections</h3>
+        <p class="event-line">
+          Think smart, connect ideas, and showcase logical thinking as a powerful duo.
+        </p>
+      </div>
+    </a>
+
+    <a href="reels.html" class="event-row" data-aos="fade-left">
+      <img src="images/reels1.png">
+      <div class="info">
+        <h3>IPL Auction</h3>
+        <p class="event-line">
+          Plan your strategy, bid wisely, and build the ultimate team in this auction challenge.
+        </p>
+      </div>
+    </a>
+
+    <!-- GROUP EVENTS -->
+    <div class="title" data-aos="fade-up">
+      <h4>Group Events</h4>
+    </div>
+
+    <a href="group-dance.html" class="event-row" data-aos="fade-right">
+      <img src="images/dance.JPEG">
+      <div class="info">
+        <h3>Group Dance</h3>
+        <p class="event-line">
+          Showcase coordination, energy, and creativity as a team and light up the stage together.
+        </p>
+      </div>
+    </a>
+
+    <a href="short-film.html" class="event-row" data-aos="fade-right">
+      <img src="images/short-film1.jpg">
+      <div class="info">
+        <h3>Short Film</h3>
+        <p class="event-line">
+          Tell a powerful story through visuals, emotions, and creativity within limited time.
+        </p>
+      </div>
+    </a>
+
+    <a href="e-sports.html" class="event-row" data-aos="fade-right">
+      <img src="images/esports1.jpg">
+      <div class="info">
+        <h3>E-Sports</h3>
+        <p class="event-line">
+          Compete with skill, strategy, and speed in an intense gaming showdown.
+        </p>
+      </div>
+    </a>
+
+    <!-- ================= DAY 2 ================= -->
+    <div class="day-header" data-aos="fade-up">
+      <span class="day-icon">📅</span>
+      <h3>Day 2 – Cultural Events</h3>
+    </div>
+
+    <p class="day-line">
+      Wrap up the fest with stylish walks, exciting stalls, and fun-filled experiences for everyone.
+    </p>
+
+    <a href="stall.html" class="event-row" data-aos="fade-left">
+      <img src="images/stall1.png">
+      <div class="info">
+        <h3>Stall</h3>
+        <p class="event-line">
+          Explore exciting stalls filled with food, fun activities, and creative attractions.
+        </p>
+      </div>
+    </a>
+
+    <a href="ramp-walk.html" class="event-row" data-aos="fade-left">
+      <img src="images/ramp-walk1.jpg">
+      <div class="info">
+        <h3>Corporate Walk</h3>
+        <p class="event-line">
+          Walk with confidence, elegance, and professionalism to redefine corporate style.
+        </p>
+      </div>
+    </a>
+
+  </section>
+</div>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+window.addEventListener("load",function(){
+  setTimeout(function(){
+    document.getElementById("loader").style.display="none";
+    document.getElementById("content").style.display="block";
+    AOS.init({ duration:900, once:true });
+  },10000); // 10 seconds loader
+});
+</script>
+
+</body>
+</html>

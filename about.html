@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | AAVISHKAAR 2026</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="solo-page">
+
+  <a href="javascript:history.back()" class="back-btn">← Back</a>
+
+  <header class="simple-header">
+    <div class="college-block">
+      <h3>Vel Tech High Tech</h3>
+      <p>Dr. Rangarajan Dr. Sakunthala Engineering College</p>
+      <span>An Autonomous Institution</span>
+    </div>
+
+    <div class="fest-title">
+      aavishkaar-2026
+    </div>
+  </header>
+
+  <section class="event-detail event-ref-page">
+    <h1 class="event-title animate-item">About Us</h1>
+    <p class="event-description animate-item">
+      AAVISHKAAR-2026 is a landmark techno-cultural fest organized by
+      Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College,
+      Avadi, Chennai. This grand celebration brings together innovation,
+      creativity, technology, and culture on a single platform, enabling
+      students to showcase their talents, ideas, and skills.
+    </p>
+
+    <!-- ================= LEADER 1 ================= -->
+    <section class="about-leader animate-item glow-box">
+      <div class="leader-img">
+        <img src="images/founder.png" alt="Founder">
+      </div>
+      <div class="leader-content">
+        <h2>Col. Prof. Vel. Dr. R. Rangarajan</h2>
+        <h4>Founder President and Chairman</h4>
+        <p>
+          A visionary educationist and leader whose dedication has shaped the
+          Vel Tech Group into a center of academic excellence. His commitment
+          to quality education and innovation continues to inspire initiatives
+          like AAVISHKAAR.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= LEADER 2 ================= -->
+    <section class="about-leader animate-item glow-box">
+      <div class="leader-img">
+        <img src="images/shakunthala.png" alt="Vice Chairman">
+      </div>
+      <div class="leader-content">
+        <h2>Dr. Sakunthala Rangarajan</h2>
+        <h4>Foundress President and Vice-Chairman</h4>
+        <p>
+          A compassionate leader whose vision and guidance have fostered a
+          culture of innovation and excellence, empowering students to pursue
+          creativity and holistic development.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= LEADER 3 ================= -->
+    <section class="about-leader animate-item glow-box">
+      <div class="leader-img">
+        <img src="images/mahalakshmi.png" alt="Managing Trustee">
+      </div>
+      <div class="leader-content">
+        <h2>Mrs. Rangarajan Mahalakshmi Kishore</h2>
+        <h4>Chairperson and Managing Trustee</h4>
+        <p>
+          A key driving force behind the institution’s smooth administration,
+          ensuring students receive opportunities to showcase their talents
+          and capabilities through platforms like AAVISHKAAR.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= PRINCIPAL ================= -->
+    <section class="about-leader animate-item glow-box">
+      <div class="leader-img">
+        <img src="images/principal.png" alt="Principal">
+      </div>
+      <div class="leader-content">
+        <h2>Prof. Dr. E. Kamalanaban</h2>
+        <h4>Principal – Vel Tech High Tech Engineering College</h4>
+        <p>
+          An academic leader steering the institution towards excellence.
+          His support and encouragement have been instrumental in shaping
+          large-scale events like AAVISHKAAR, promoting holistic student growth.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= ORGANIZING TEAM ================= -->
+    <section class="about-team animate-item glow-box">
+      <h2 class="section-title">Organizing Team</h2>
+      <img src="images/team.png" alt="Organizing Team" class="team-img animate-item">
+      <p class="event-description">
+        A dedicated team of enthusiastic students, guided by experienced
+        faculty members, forms the backbone of AAVISHKAAR-2026. Their passion,
+        teamwork, and commitment have transformed this vision into reality.
+        <br><br>
+        Under the leadership of Prof. Dr. E. Kamalanaban, Principal, and the
+        guidance of Dr. M. Gopinath, Associate Dean – IIC, we invite you all
+        to experience AAVISHKAAR-2026, where innovation, creativity, technology,
+        and culture come together for an unforgettable experience.
+      </p>
+    </section>
+
+  </section>
+
+  <script>
+    const animatedItems = document.querySelectorAll('.animate-item');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    animatedItems.forEach(item => observer.observe(item));
+  </script>
+
+  <!-- ================= FOOTER ================= -->
+  <div class="solo-footer">
+    <div class="solo-footer-menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+
+    <p><strong>Contact:</strong> <a href="mailto:aavishkaar@velhightech.com"
+        style="color:#ffd700; text-decoration:none;">aavishkaar@velhightech.com</a></p>
+
+    <p>
+      <strong>Address:</strong>
+      60, Avadi-Vel Tech Road, Vel Nagar, Avadi,
+      Chennai, Tamil Nadu 600062
+    </p>
+  </div>
+
+</body>
+
+</html>

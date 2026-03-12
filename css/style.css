@@ -1,0 +1,4559 @@
+@font-face {
+    font-family: 'Samarkan';
+    src: url('../fonts/Samarkan.ttf') format('truetype');
+}
+
+/* ================= BASIC RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ================= GLOBAL BACKGROUND ================= */
+body {
+    min-height: 100vh;
+    color: white;
+
+    /* Base dark color */
+    background-color: #05010f;
+
+    /* Animated Glowing Mesh Gradient Fallback */
+    background-image:
+        radial-gradient(circle at 15% 50%, rgba(120, 80, 255, 0.25), transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(0, 200, 255, 0.2), transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(255, 0, 128, 0.15), transparent 50%);
+    background-size: 200% 200%;
+    animation: gradientShift 15s ease infinite;
+    background-attachment: fixed;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    z-index: 500;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 45px;
+    /* Glassmorphism Effect */
+    background: rgba(10, 5, 25, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto;
+    /* 🔥 THIS pushes menu to the right */
+}
+
+/* ===== CENTER SLOT IN NAVBAR ===== */
+.nav-center-slot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 100%;
+    pointer-events: none;
+}
+
+
+/* Center logo + text */
+.nav-brand {
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-right: auto;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-brand img {
+    width: 52px;
+}
+
+.nav-brand span {
+    font-family: 'Samarkan', serif;
+    font-size: 28px;
+    color: #ffd700;
+    letter-spacing: 2px;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 18px;
+
+    margin-left: auto;
+}
+
+.navbar ul li a {
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    color: white;
+}
+
+.navbar ul li a:hover {
+    color: #ffd700;
+}
+
+/* ================= HERO SECTION ================= */
+.hero {
+    min-height: auto;
+    display: block;
+    padding-top: 180px;
+
+    position: relative;
+    /* 🔥 ADD */
+    z-index: 2;
+    /* 🔥 ADD */
+}
+
+.hero-box {
+    text-align: center;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+
+    position: relative;
+    /* 🔥 ADD */
+    z-index: 3;
+    /* 🔥 ADD (ABOVE VIDEO) */
+}
+
+/* ================= COLLEGE NAME STYLE ================= */
+
+.college-block {
+    text-align: center;
+    margin-top: 40px;
+    /* pushes text DOWN */
+    margin-bottom: 80px;
+    margin-bottom: 100px;
+
+}
+
+@media (max-width: 768px) {
+    .college-block {
+        margin-bottom: 40px;
+    }
+}
+
+/* Vel Tech High Tech */
+/* ===== EXTRA BIG COLLEGE NAME ===== */
+
+.college-main {
+    font-family: "Times New Roman", serif;
+    font-size: 78px;
+    /* 🔥 MORE BIG */
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #ced716;
+    margin-bottom: 12px;
+}
+
+/* ===== SIZE MATCHED TO OFFICIAL IMAGE ===== */
+
+.college-sub {
+    font-family: "Times New Roman", serif;
+    font-size: 36px;
+    /* ⬅ increased to match image */
+    font-weight: 500;
+    color: #1f3a8a;
+    /* same royal blue */
+    margin-bottom: 8px;
+}
+
+.college-tag {
+    font-family: "Times New Roman", serif;
+    font-size: 32px;
+    /* ⬅ increased to match image */
+    font-weight: 600;
+    color: #f97316;
+    /* same orange */
+}
+
+
+.tagline {
+    position: relative;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin: 35px 0 45px;
+
+    background: linear-gradient(90deg,
+            #cfedff,
+            #ffffff,
+            #ffd700,
+            #ffffff,
+            #ffcffa);
+    background-size: 300% auto;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: taglineShine 5s ease-in-out infinite;
+
+    text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.4),
+        0 0 14px rgba(255, 215, 0, 0.3);
+}
+
+/* FORCE TAGLINE SIZE BELOW AAVISHKAAR 2026 */
+.hero .tagline {
+    font-size: 30px !important;
+    /* 🔥 BIGGER TEXT */
+    font-weight: 500 !important;
+    letter-spacing: 1.5px !important;
+    margin-top: 30px !important;
+}
+
+
+/* ================= BUTTONS ================= */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    /* more space between 2 buttons */
+    margin-top: 35px;
+    /* better spacing from text */
+}
+
+.btn {
+    padding: 18px 44px;
+    /* bigger buttons */
+    border-radius: 40px;
+    font-weight: bold;
+    font-size: 18px;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.buttons .btn {
+    padding: 16px 38px;
+    font-size: 18px;
+}
+
+.orange {
+    background: #ff7a00;
+}
+
+.blue {
+    background: #007bff;
+}
+
+.pink {
+    background: #e83e8c;
+}
+
+.purple {
+    background: #6f42c1;
+}
+
+/* === GLOWING REGISTER BUTTON === */
+.btn.glow-pulse {
+    background: linear-gradient(90deg, #ff0080, #6f42c1);
+    box-shadow: 0 0 15px rgba(255, 0, 128, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 10px rgba(255, 0, 128, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(255, 0, 128, 0.9);
+        transform: scale(1.02);
+    }
+
+    100% {
+        box-shadow: 0 0 10px rgba(255, 0, 128, 0.5);
+    }
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px white;
+}
+
+.fest-title {
+    font-family: 'Samarkan', serif;
+    font-size: 200px;
+    letter-spacing: 6px;
+    margin: 10px 0;
+    white-space: nowrap;
+    margin-bottom: 35px;
+
+    background: linear-gradient(90deg,
+            #ff0080,
+            #ffd700,
+            #00f2ff,
+            #ff0080);
+    background-size: 300% auto;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: discoGlow 6s linear infinite;
+
+    text-shadow:
+        0 0 10px rgba(255, 215, 0, 0.5),
+        0 0 28px rgba(255, 0, 128, 0.4);
+}
+
+
+/* 2026 — Bank Gothic style */
+/* 2026 — Samarkan (MATCHES aavishkaar) */
+.fest-title span {
+    font-family: 'Samarkan', serif;
+    /* ✅ FIXED */
+    font-size: 84px;
+    /* slightly smaller than aavishkaar */
+    font-weight: normal;
+    letter-spacing: 3px;
+
+    background: linear-gradient(90deg,
+            #ffd700,
+            #ff0080,
+            #ffd700);
+    background-size: 300% auto;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: discoGlow 6s linear infinite;
+}
+
+/* ===== AAVISHKAAR HERO LOGO ===== */
+/* ===== AAVISHKAAR + LOGO INLINE ===== */
+.fest-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    /* space between logo & text */
+    text-align: center;
+}
+
+/* FEST HERO DEFAULT */
+#festHero {
+    transition:
+        transform 0.6s ease,
+        opacity 0.4s ease;
+}
+
+/* ===== FEST INSIDE NAVBAR CENTER ===== */
+/* ===== FEST TITLE INSIDE NAVBAR (CENTER) ===== */
+#festHero.in-nav {
+    position: fixed;
+    top: 0;
+    /* BELOW navbar */
+    left: 50%;
+    height: 70px;
+    transform: translateX(-50%) scale(0.9);
+
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 1000;
+    /* 🔥 ABOVE yellow bar */
+    pointer-events: none;
+}
+
+
+
+
+.fest-logo {
+    width: 90px;
+    /* ✅ matches 120px Samarkan text */
+    height: auto;
+    margin-bottom: 6px;
+}
+
+/* Smaller logo ONLY inside navbar */
+#festHero.in-nav .fest-logo {
+    width: 40px;
+    height: auto;
+}
+
+/* ===== SCROLL ANIMATION TARGET ===== */
+#festHero {
+    position: relative;
+    transition:
+        transform 0.6s ease,
+        scale 0.6s ease;
+}
+
+.home-page .hero {
+    padding-top: 180px;
+}
+
+@keyframes discoGlow {
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 300% center;
+    }
+}
+
+@media (max-width: 768px) {
+    .fest-title span {
+        font-size: 42px;
+        letter-spacing: 2px;
+    }
+}
+
+@media (max-width: 768px) {
+    .fest-title {
+        margin-bottom: 20px;
+    }
+}
+
+/* ================= PROCESS SECTION ================= */
+.process-section {
+    padding: 80px 40px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 32px;
+    color: #ffd700;
+    margin-bottom: 50px;
+}
+
+/* ================= PROCESS SECTION – DESKTOP DEFAULT ================= */
+/* ================= PROCESS SECTION – DESKTOP ================= */
+.process-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.process-box {
+    background: #132a5c;
+    padding: 22px 34px;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    min-width: 190px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.connector {
+    width: 90px;
+    height: 4px;
+    background: linear-gradient(90deg,
+            rgba(255, 215, 0, 0.2),
+            rgba(255, 215, 0, 0.6),
+            rgba(255, 215, 0, 0.2));
+    position: relative;
+    border-radius: 4px;
+}
+
+.connector .arrow {
+    position: absolute;
+    width: 30px;
+    height: 4px;
+    background: linear-gradient(90deg,
+            transparent,
+            #ffd700,
+            transparent);
+    animation: arrowMove 1.8s linear infinite;
+}
+
+
+/* ARROW ANIMATION */
+@keyframes arrowMove {
+    from {
+        left: -30px;
+    }
+
+    to {
+        left: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .college-main {
+        font-size: 28px;
+    }
+
+    .college-sub {
+        font-size: 18px;
+        /* increased */
+    }
+
+    .college-tag {
+        font-size: 16px;
+        /* increased */
+    }
+}
+
+/* ================= ABOUT AAVISHKAAR ================= */
+
+.about-section {
+    padding: 80px 40px 40px;
+    text-align: center;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.about-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #e0e0e0;
+    margin-top: 20px;
+}
+
+/*@media (max-width: 768px) {
+    .about-text {
+        font-size: 16px;
+        padding: 0 10px;
+    }
+}
+*/
+/* Cultural button below About */
+.about-btn {
+    margin-top: 50px;
+    text-align: center;
+}
+
+/*
+@media (max-width: 768px) {
+    .about-btn .btn {
+        width: 80%;
+        text-align: center;
+    }
+}
+*/
+
+/* ================= GALLERY SECTION ================= */
+.gallery-section {
+    padding: 80px 40px;
+    text-align: center;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    border-radius: 15px;
+
+    opacity: 0;
+    transform: translateY(30px);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        opacity 0.6s ease;
+
+    position: relative;
+    /* ⬅ required */
+    z-index: 1;
+    /* ⬅ base level */
+}
+
+
+/* Hover / touch effect */
+.gallery-grid img:hover {
+    transform: translateY(-15px) scale(1.08);
+    /* ⬅ moves UP */
+    box-shadow: 0 15px 35px rgba(255, 215, 0, 0.8);
+    z-index: 10;
+    /* ⬅ comes ABOVE other images */
+}
+
+
+@keyframes luxuryShine {
+    0% {
+        background-position: 0% center;
+    }
+
+    50% {
+        background-position: 120% center;
+    }
+
+    100% {
+        background-position: 250% center;
+    }
+}
+
+@keyframes taglineShine {
+    0% {
+        background-position: 0% center;
+        opacity: 0.7;
+    }
+
+    50% {
+        background-position: 150% center;
+        opacity: 1;
+    }
+
+    100% {
+        background-position: 300% center;
+        opacity: 0.7;
+    }
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    background: linear-gradient(135deg, #0b0830, #14104a);
+    padding: 70px 40px 30px;
+    color: white;
+}
+
+/* === FOOTER CONTENT FULL WIDTH FIX === */
+.footer-content {
+    width: 100%;
+    max-width: none;
+    /* 🔥 REMOVE LIMIT */
+    margin: 0;
+    /* 🔥 REMOVE CENTERING */
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 50px;
+}
+
+/* REMOVE INNER DARK BOX — FULL WIDTH FOOTER */
+.footer-section {
+    max-width: none;
+    width: 100%;
+}
+
+
+.footer-section h3 {
+    font-size: 26px;
+    color: #ffd700;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.footer-section p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #e0e0e0;
+}
+
+.footer-section a {
+    color: #ffd700;
+    text-decoration: none;
+}
+
+.footer-section a:hover {
+    text-decoration: underline;
+}
+
+.map-link {
+    display: inline-block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Bottom line */
+.footer-bottom {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+    font-size: 14px;
+    color: #cccccc;
+}
+
+
+/* Color ONLY the heading words: Email: and Address: */
+/* Increase size ONLY for Email: and Address: */
+.footer-section p strong {
+    color: #ffd700;
+    /* gold */
+    font-size: 20px;
+    /* ⬅ increased size */
+    font-weight: 700;
+}
+
+.footer-section p strong {
+    color: #ffdd57;
+    /* lighter gold */
+    font-size: 20px;
+    /* ⬅ increased size */
+    font-weight: 700;
+}
+
+/* Google Maps button animation */
+.map-link {
+    display: inline-block;
+    padding: 12px 26px;
+    margin-top: 18px;
+
+    border-radius: 30px;
+    border: 2px solid #ffd700;
+
+    color: #ffd700;
+    font-weight: 600;
+    text-decoration: none;
+
+    background: transparent;
+
+    animation: mapPulse 2s infinite;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.map-link:hover {
+    background: #ffd700;
+    color: #0b0830;
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.9);
+    transform: scale(1.08);
+}
+
+/* Pulse animation */
+@keyframes mapPulse {
+    0% {
+        box-shadow: 0 0 0 rgba(255, 215, 0, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 18px rgba(255, 215, 0, 0.8);
+    }
+
+    100% {
+        box-shadow: 0 0 0 rgba(255, 215, 0, 0.4);
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section,
+footer {
+    scroll-margin-top: 80px;
+    /* navbar height */
+}
+
+/* When gallery is hovered, ALL images move up */
+.gallery-grid:hover img {
+    transform: translateY(-12px);
+}
+
+/* Gallery group lift on scroll (ADDITIONAL) */
+.gallery-grid.gallery-visible img {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* ================= MOBILE NAV FIX ================= */
+
+/* ================= MOBILE NAV FIX ================= */
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 0 15px;
+    }
+
+    .nav-brand img {
+        width: 34px;
+    }
+
+    .nav-brand span {
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+
+    .navbar ul {
+        gap: 12px;
+    }
+
+    .navbar ul li a {
+        font-size: 14px;
+    }
+}
+
+
+/* ===== MINI NAV BAR BELOW AAVISHKAAR ===== */
+
+
+
+.mini-nav a:hover {
+    color: #000;
+    transform: scale(1.05);
+}
+
+.mini-nav {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 16px;
+}
+
+.mini-nav a {
+    font-size: 15px;
+}
+
+
+/* FULL WIDTH BAR BELOW AAVISHKAAR */
+/* ===== YELLOW BAR STICKY BELOW NAVBAR ===== */
+.hero-nav {
+    position: sticky;
+    top: 70px;
+    /* 🔥 navbar height */
+
+    z-index: 90;
+
+    width: 100%;
+    background: #facc15;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+
+    padding: 14px 0;
+    margin: 0;
+    /* 🔥 remove gap */
+}
+
+
+
+.hero-nav a {
+    text-decoration: none;
+    color: #1e1b4b;
+}
+
+.hero-nav a:hover {
+    color: #000;
+}
+
+/* ===== CULTURAL CARDS ABOVE BUTTONS  Images===== */
+
+/* ===== CULTURAL CARDS GRID ===== */
+
+.cultural-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* desktop: 4 in a row */
+    gap: 40px;
+    margin: 60px auto 50px;
+    max-width: 1300px;
+}
+
+.culture-card {
+    background: #1e2a5a;
+    border-radius: 16px;
+    padding: 18px;
+    /* width removed for mobile flow */
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+.culture-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.culture-card h3 {
+    margin-top: 18px;
+    font-size: 22px;
+    color: #ffd700;
+    letter-spacing: 1px;
+}
+
+/* =====================================================
+   FINAL MOBILE VIEW (CLEAN — LIKE aavishkaar.co.in)
+   ===================================================== */
+@media (max-width: 768px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        height: 56px;
+        padding: 0 12px;
+    }
+
+    .navbar ul {
+        display: none;
+    }
+
+    /* HERO */
+    .hero {
+        padding-top: 120px;
+        min-height: auto;
+        display: block;
+    }
+
+    .college-main {
+        font-size: 26px;
+        line-height: 1.2;
+    }
+
+    .college-sub {
+        font-size: 14px;
+    }
+
+    .college-tag {
+        font-size: 13px;
+    }
+
+    .fest-title {
+        font-family: 'Samarkan', serif;
+        font-size: 64px;
+        letter-spacing: 3px;
+        white-space: nowrap;
+
+        background: linear-gradient(90deg,
+                #ff0080,
+                #ffd700,
+                #00f2ff,
+                #ff0080);
+        background-size: 300% auto;
+
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        animation: discoGlow 6s linear infinite;
+    }
+
+    .fest-title span {
+        font-size: 30px;
+        color: #ffffff;
+        margin-left: 10px;
+    }
+}
+
+.tagline {
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* CULTURAL CARDS — ONE BY ONE */
+.cultural-cards {
+    display: block;
+    padding: 0 16px;
+    margin: 20px 0;
+}
+
+.culture-card {
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.culture-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* BUTTONS */
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 0 16px;
+}
+
+.btn {
+    width: 100%;
+    text-align: center;
+}
+
+
+/* ABOUT */
+.about-section {
+    padding: 40px 16px;
+}
+
+.about-text {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* GALLERY */
+
+
+.gallery-grid img {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* FOOTER */
+.footer {
+    padding: 40px 16px;
+}
+
+/* ================= DESKTOP RESTORE (DO NOT TOUCH MOBILE) ================= */
+@media (min-width: 769px) {
+
+    .hero {
+        min-height: auto;
+        display: block;
+        /* ✅ STICKY WILL WORK */
+        padding-top: 180px;
+        /* navbar + spacing */
+    }
+}
+
+
+.cultural-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    max-width: 1300px;
+    margin: 60px auto 50px;
+}
+
+.culture-card {
+    width: auto;
+    margin: 0;
+}
+
+.buttons {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.btn {
+    width: auto;
+}
+
+
+/* ================= MOBILE GALLERY FIX ================= */
+@media (max-width: 768px) {
+
+    .gallery-grid {
+        display: block;
+        /* one by one */
+        margin-top: 30px;
+    }
+
+    .gallery-grid img {
+        width: 100%;
+        margin-bottom: 20px;
+        /* spacing between images */
+        transform: none;
+        /* no jump issues */
+        opacity: 1;
+        /* always visible */
+    }
+}
+
+/* =====================================================
+   MOBILE GALLERY — EXACT LIKE aavishkaar.co.in
+   ===================================================== */
+@media (max-width: 768px) {
+
+    /* Force single column */
+    .gallery-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+        margin-top: 24px !important;
+    }
+
+    /* Make images full-width & visible */
+    .gallery-grid img {
+        width: 100% !important;
+        height: auto !important;
+        opacity: 1 !important;
+        transform: none !important;
+        border-radius: 14px;
+    }
+}
+
+/* =====================================================
+   MOBILE GALLERY — ONE BY ONE (aavishkaar.co.in STYLE)
+   ===================================================== */
+@media (max-width: 768px) {
+
+    .gallery-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+        margin-top: 24px !important;
+    }
+
+    .gallery-grid img {
+        width: 100% !important;
+        height: auto !important;
+        opacity: 1 !important;
+        transform: none !important;
+        border-radius: 14px;
+    }
+}
+
+/* ================= PROCESS SECTION – MOBILE ONLY ================= */
+@media (max-width: 768px) {
+
+    .process-line {
+        display: block;
+    }
+
+    .process-box {
+        width: 100%;
+        margin-bottom: 18px;
+        text-align: center;
+    }
+
+    .connector {
+        display: none;
+    }
+}
+
+/* ================= PROCESS SECTION – MOBILE ONLY ================= */
+@media (max-width: 768px) {
+
+    .process-line {
+        display: block;
+    }
+
+    .process-box {
+        width: 100%;
+        margin-bottom: 18px;
+        text-align: center;
+    }
+
+    .connector {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .process-line {
+        display: block;
+    }
+
+    .process-box {
+        width: 100%;
+        margin-bottom: 18px;
+    }
+
+    .connector {
+        display: none;
+    }
+}
+
+/* ===== EVENT DATE BELOW AAVISHKAAR ===== */
+/* ===== EVENT DATE (BIGGER) ===== */
+.event-date {
+    text-align: center;
+    font-size: 34px;
+    /* 🔥 increased */
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-top: 16px;
+    color: #ffd700;
+}
+
+/* ===== TAGLINE (MORE BIG & CLEAR) ===== */
+.tagline {
+    text-align: center;
+    font-size: 34px;
+    /* 🔥 increased */
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    margin-top: 20px;
+    margin-bottom: 45px;
+    color: #ffffff;
+}
+
+/* ===== MOBILE FIX ===== */
+@media (max-width: 768px) {
+    .event-date {
+        font-size: 22px;
+    }
+
+    .tagline {
+        font-size: 20px;
+    }
+}
+
+/* ===== HERO MENU BAR ===== */
+
+.hero-menu a:hover {
+    color: #000;
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .hero-menu {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .hero-menu a {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .fest-hero {
+        gap: 14px;
+    }
+
+    .fest-logo {
+        width: 60px;
+    }
+}
+
+/* ===== COLLEGE NAME IN NAVBAR (LEFT) ===== */
+.nav-college {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    margin-right: auto;
+    /* 🔥 pushes menu to right */
+    line-height: 1.2;
+}
+
+.nav-college-main {
+    font-family: "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ced716;
+}
+
+.nav-college-sub {
+    font-family: "Times New Roman", serif;
+    font-size: 13px;
+    color: #cfd91a;
+}
+
+.nav-college-tag {
+    font-family: "Times New Roman", serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #d97706;
+}
+
+@media (max-width: 768px) {
+    .nav-college-main {
+        font-size: 14px;
+    }
+
+    .nav-college-sub {
+        font-size: 11px;
+    }
+
+    .nav-college-tag {
+        font-size: 10px;
+    }
+}
+
+/* Smaller text inside navbar */
+#festHero.in-nav .fest-title {
+    font-size: 30px;
+    line-height: 1;
+}
+
+#festHero.in-nav .fest-title span {
+    font-size: 30px;
+}
+
+/* ===== BACKGROUND VIDEO (SAFE) ===== */
+.video-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    z-index: -1;
+    /* 🔥 PUSH VIDEO BEHIND EVERYTHING */
+    pointer-events: none;
+}
+
+.video-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.35);
+}
+
+/* ===== WATCH VIDEO ROUND BUTTON ===== */
+.watch-btn {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+
+    font-size: 26px;
+    color: white;
+
+    background: linear-gradient(135deg,
+            #ff0080,
+            #ffd700,
+            #00f2ff);
+    background-size: 300% 300%;
+
+    box-shadow:
+        0 0 18px rgba(255, 215, 0, 0.7),
+        0 0 35px rgba(0, 242, 255, 0.6);
+
+    animation: watchGlow 6s linear infinite;
+}
+
+@keyframes watchGlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 300% 50%;
+    }
+}
+
+.watch-btn:hover {
+    transform: scale(1.12);
+}
+
+/* ===== VIDEO MODAL ===== */
+.promo-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.promo-modal video {
+    width: 80%;
+    max-width: 800px;
+    border-radius: 16px;
+}
+
+.promo-close {
+    position: absolute;
+    top: 40px;
+    right: 60px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+/* ================= EVENTS PAGE ================= */
+
+.events-page {
+    padding: 120px 20px;
+    text-align: center;
+}
+
+.events-title {
+    font-size: 42px;
+    color: #ffd700;
+    margin-bottom: 40px;
+    text-decoration: underline;
+}
+
+.events-category {
+    font-size: 32px;
+    color: #ffd700;
+    margin-bottom: 30px;
+}
+
+/* Make whole card clickable */
+.event-card-link {
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* Event Card */
+.event-card {
+    background: #1e2a5a;
+    padding: 25px;
+    border-radius: 18px;
+    width: 340px;
+    margin: auto;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card img {
+    width: 100%;
+    border-radius: 14px;
+}
+
+.event-name {
+    margin-top: 18px;
+    font-size: 22px;
+    color: #ffd700;
+    font-weight: 600;
+}
+
+/* Hover effect */
+.event-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+}
+
+/* ================= EVENT DETAILS PAGE ================= */
+
+.event-detail {
+    padding: 120px 20px 120px;
+    text-align: center;
+    max-width: 900px;
+    margin: auto;
+}
+
+.event-title {
+    font-size: 40px;
+    color: #ffd700;
+    margin-bottom: 30px;
+}
+
+.event-image {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+}
+
+.event-description {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #e0e0e0;
+}
+
+/* Event register button spacing */
+.event-register {
+    margin-top: 30px;
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.event-page {
+    max-width: 1100px;
+    margin: auto;
+    padding-top: 120px;
+}
+
+.event-page>* {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 0.8s ease forwards;
+}
+
+.event-page>*:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.event-page>*:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.event-page>*:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.event-page>*:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin: 50px 0;
+}
+
+.info-box {
+    background: #1e2a5a;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+}
+
+/* ================= EVENT LIST FIX (NO DOTS + CENTER ALIGN) ================= */
+
+.event-list {
+    list-style: none;
+    /* ❌ remove bullets */
+    padding-left: 0;
+    /* ❌ remove left gap */
+    margin-top: 20px;
+}
+
+.event-list li {
+    text-align: center;
+    /* ✅ proper alignment */
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .event-list li {
+        font-size: 16px;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .event-page {
+        padding: 90px 16px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.event-ref-page {
+    max-width: 1150px;
+    margin: auto;
+    padding: 120px 20px;
+}
+
+.event-box {
+    background: #111c44;
+    padding: 32px;
+    border-radius: 14px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.event-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.event-info-box {
+    background: #1a265a;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.event-info-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+}
+
+@media (max-width: 768px) {
+    .event-ref-page {
+        padding: 90px 16px;
+    }
+
+    .event-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ================= EVENT PRIZE & PAYMENT SECTION ================= */
+
+.event-finance {
+    margin-top: 80px;
+    text-align: center;
+}
+
+.prize-box {
+    background: #13245a;
+    display: inline-block;
+    padding: 35px 60px;
+    border-radius: 14px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.45);
+    margin-bottom: 40px;
+}
+
+.prize-title {
+    color: #ffd700;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.prize-box p {
+    font-size: 20px;
+    margin: 10px 0;
+    color: white;
+}
+
+.prize-box strong {
+    color: #ffd700;
+}
+
+.fee-deadline {
+    display: flex;
+    justify-content: space-between;
+    max-width: 900px;
+    margin: 30px auto;
+    font-size: 18px;
+}
+
+.fee-text,
+.deadline-text {
+    color: white;
+}
+
+.fee-text strong,
+.deadline-text strong {
+    color: #ffd700;
+}
+
+.onspot-text {
+    margin: 35px 0;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: white;
+}
+
+.payment-details {
+    margin-top: 50px;
+}
+
+.payment-details h3 {
+    color: #ffd700;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.payment-details p {
+    font-size: 18px;
+    color: white;
+}
+
+.payment-link {
+    color: #ffd700;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    .fee-deadline {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .prize-box {
+        padding: 28px 30px;
+    }
+}
+
+/* ================= RULES & GUIDELINES STYLE ================= */
+
+.rules-box p {
+    background: #13245a;
+    padding: 14px 20px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+
+    font-size: 18px;
+    color: white;
+    line-height: 1.6;
+
+    text-align: left;
+    /* ✅ LEFT ALIGN TEXT */
+}
+
+.rules-box p span {
+    color: #ffd700;
+    font-weight: 600;
+    display: inline-block;
+    /* keeps number + title together */
+    margin-right: 6px;
+}
+
+.rules-box p span {
+    color: #ffd700;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .rules-box p {
+        font-size: 16px;
+        padding: 12px 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .rules-box p {
+        font-size: 16px;
+        padding: 12px 16px;
+    }
+}
+
+/* ================= STUDENT COORDINATORS ================= */
+
+.coordinator-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.coordinator-card {
+    background: #1a265a;
+    padding: 28px 20px;
+    border-radius: 14px;
+    text-align: center;
+
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.45);
+    /* DEFAULT */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.coordinator-card:active {
+    transform: translateY(-6px);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+}
+
+.coordinator-card h3 {
+    color: #ffd700;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.coordinator-card p {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.coordinator-card .phone {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+
+    .coordinator-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .coordinator-card {
+        padding: 24px 16px;
+    }
+}
+
+/* ================= SCROLL REVEAL ANIMATION ================= */
+
+.animate-item {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.animate-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= COMMON HOVER GLOW EFFECT ================= */
+
+.glow-box {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.glow-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 35px rgba(255, 215, 0, 0.7);
+}
+
+/* Mobile tap effect */
+.glow-box:active {
+    transform: translateY(-6px);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+}
+
+/* ================= TOP EVENT HEADER BAR ================= */
+
+.event-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #1a1d4d;
+    padding: 18px 40px;
+    color: white;
+}
+
+/* LEFT SIDE */
+.top-left h3 {
+    color: #ffd700;
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+.top-left p {
+    font-size: 14px;
+    margin-bottom: 2px;
+    color: #e0e0e0;
+}
+
+.top-left span {
+    font-size: 13px;
+    color: #cfcfcf;
+}
+
+/* CENTER TEXT */
+.top-center {
+    font-size: 36px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 1px;
+    font-family: 'Georgia', serif;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    .event-top-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .top-center {
+        font-size: 28px;
+    }
+}
+
+/* ================= SIMPLE STICKY FEST HEADER ================= */
+
+.simple-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 40px;
+    background: #1a1d4d;
+}
+
+/* LEFT: COLLEGE NAME */
+.college-name h3 {
+    color: #ffd700;
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.college-name p {
+    font-size: 13px;
+    color: #e0e0e0;
+}
+
+.college-name span {
+    font-size: 12px;
+    color: #cfcfcf;
+}
+
+/* ================= SIMPLE FEST HEADER ================= */
+
+.college-block h3 {
+    color: #ffd700;
+    font-size: 16px;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.college-block p {
+    font-size: 11px;
+    margin: 0;
+    line-height: 1.2;
+    color: #e0e0e0;
+}
+
+.college-block span {
+    font-size: 10px;
+    margin: 0;
+    line-height: 1.2;
+    color: #cfcfcf;
+}
+
+/* CENTER */
+.fest-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 26px;
+    line-height: 1;
+    margin: 0;
+
+    color: white;
+    font-family: 'Samarkan', cursive;
+    letter-spacing: 1px;
+}
+
+
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .simple-header {
+        height: auto;
+        padding: 8px 12px;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .fest-title {
+        position: static;
+        transform: none;
+        font-size: 22px;
+    }
+}
+
+@font-face {
+    font-family: 'Samarkan';
+    src: url('../fonts/Samarkan.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* ================= SOLO DANCE PAGE FOOTER ONLY ================= */
+
+/* ================= SOLO PAGE FOOTER — FINAL ================= */
+/* Full-width dark box footer */
+
+.solo-footer {
+    width: 100vw;
+    /* 🔥 FULL WIDTH */
+    margin-left: calc(-50vw + 50%);
+    /* 🔥 BREAK OUT OF CENTER */
+
+    background: #1a1d4d;
+    /* DARK BOX COLOR */
+    color: white;
+
+    padding: 60px 20px;
+    text-align: center;
+
+    border-radius: 0;
+    /* ❌ no rounded box */
+    box-shadow: none;
+    /* ❌ no card shadow */
+}
+
+.solo-footer>* {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+.solo-footer-menu {
+    margin-bottom: 20px;
+}
+
+.solo-footer-menu a {
+    color: white;
+    text-decoration: none;
+    margin: 0 18px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.solo-footer-menu a:hover {
+    color: #ffd700;
+}
+
+.solo-footer p {
+    margin: 10px 0;
+    font-size: 17px;
+}
+
+.solo-footer strong {
+    color: #ffd700;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .solo-footer-menu a {
+        display: inline-block;
+        margin: 8px 12px;
+        font-size: 16px;
+    }
+
+    .solo-footer p {
+        font-size: 15px;
+    }
+}
+
+/* CORRECT TOP SPACING FOR SOLO EVENT PAGE */
+.solo-page .event-detail {
+    padding-top: 100px;
+}
+
+/* ================= FIX SOLO DANCE PAGE HEADER ISSUE ================= */
+
+/* STOP AAVISHKAAR HERO FROM ENTERING NAVBAR */
+.solo-page #festHero {
+    position: static !important;
+    transform: none !important;
+    height: auto !important;
+}
+
+/* REMOVE HOME HERO SPACING */
+.solo-page .hero {
+    padding-top: 0 !important;
+}
+
+/* CORRECT TOP SPACE FOR SOLO PAGE CONTENT */
+.solo-page .event-detail {
+    padding-top: 80px !important;
+}
+
+/* ================= SOLO PAGE FINAL OVERRIDE ================= */
+
+/* Disable yellow hero-nav ONLY on solo page */
+.solo-page .hero-nav {
+    display: none !important;
+}
+
+/* Stop home hero spacing */
+.solo-page .hero {
+    padding-top: 0 !important;
+}
+
+/* Stop fest title navbar animation */
+.solo-page #festHero {
+    position: static !important;
+    transform: none !important;
+    height: auto !important;
+}
+
+/* Correct top spacing for solo content */
+.solo-page .event-detail {
+    padding-top: 80px !important;
+}
+
+/* STEP 4 FIX — SOLO PAGE HEADER */
+
+/* ================= FORCE COLLEGE TEXT SIZE (FINAL FIX) ================= */
+/* THIS MUST BE LAST IN FILE */
+
+.home-page .college-main {
+    font-family: "Times New Roman", serif;
+    font-size: 72px !important;
+    font-weight: 700 !important;
+    color: #1f3a8a !important;
+}
+
+.home-page .college-sub {
+    font-family: "Times New Roman", serif;
+    font-size: 36px !important;
+    /* ⬅ FIXED */
+    font-weight: 500 !important;
+    color: #1f3a8a !important;
+    margin-top: 6px;
+}
+
+.home-page .college-tag {
+    font-family: "Times New Roman", serif;
+    font-size: 32px !important;
+    /* ⬅ FIXED */
+    font-weight: 600 !important;
+    color: #f97316 !important;
+    margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+
+    .home-page .college-main {
+        font-size: 28px !important;
+    }
+
+    .home-page .college-sub {
+        font-size: 18px !important;
+    }
+
+    .home-page .college-tag {
+        font-size: 16px !important;
+    }
+}
+
+/* ===== FINAL GOLD COLOR FIX (HOME HERO) ===== */
+
+.home-page .college-main {
+    color: #d4af37 !important;
+    /* GOLD */
+}
+
+.home-page .college-sub {
+    color: #d4af37 !important;
+    /* GOLD */
+}
+
+.home-page .college-tag {
+    color: #f97316 !important;
+    /* ORANGE (unchanged) */
+}
+
+/* ===== FORCE GAP BETWEEN AAVISHKAAR 2026 AND TAGLINE ===== */
+
+.home-page .tagline {
+    margin-top: 40px !important;
+    /* ⬅ GAP HERE */
+}
+
+@media (max-width: 768px) {
+    .home-page .tagline {
+        margin-top: 20px !important;
+    }
+}
+
+/* ===== REAL SIZE FIX FOR AAVISHKAAR 2026 ===== */
+
+.home-page .fest-title .fest-name,
+.home-page .fest-title .fest-year {
+    font-size: 125px !important;
+}
+
+@media (max-width: 768px) {
+
+    .home-page .fest-title .fest-name,
+    .home-page .fest-title .fest-year {
+        font-size: 60px !important;
+    }
+}
+
+/* GAP BETWEEN AAVISHKAAR 2026 AND TAGLINE */
+
+.home-page .fest-title {
+    margin-bottom: 50px !important;
+}
+
+@media (max-width: 768px) {
+    .home-page .fest-title {
+        margin-bottom: 25px !important;
+    }
+}
+
+/* ===== SHRINK AAVISHKAAR 2026 WHEN INSIDE NAVBAR ===== */
+
+/* ===== NAVBAR AAVISHKAAR 2026 — FINAL FIX ===== */
+
+/* Center perfectly */
+#festHero.in-nav {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* Slightly bigger size (not huge) */
+#festHero.in-nav .fest-title {
+    font-size: 40px !important;
+    /* ⬅ increased a little */
+    line-height: 1 !important;
+    margin: 0 !important;
+}
+
+/* Ensure letters also scale */
+#festHero.in-nav .fest-title .fest-name,
+#festHero.in-nav .fest-title .fest-year {
+    font-size: 40px !important;
+    letter-spacing: 1.5px !important;
+}
+
+@media (max-width: 768px) {
+
+    #festHero.in-nav .fest-title,
+    #festHero.in-nav .fest-title .fest-name,
+    #festHero.in-nav .fest-title .fest-year {
+        font-size: 26px !important;
+    }
+}
+
+/* ================= SOLO PAGE HEADER VISIBILITY FIX ================= */
+/* Affects ONLY solo-dance page */
+
+/* ================= SOLO PAGE HEADER HEIGHT FIX ================= */
+/* ONLY affects solo-dance page */
+
+/* ================= SOLO PAGE — COMPACT BLUE HEADER ================= */
+/* ONLY solo pages — home page untouched */
+
+.solo-page .simple-header {
+    padding: 4px 20px !important;
+    /* 🔥 MAIN height control */
+    display: flex;
+    align-items: center;
+}
+
+/* College block — keep all lines visible but compact */
+.solo-page .simple-header .college-block {
+    line-height: 1.1 !important;
+}
+
+/* Vel Tech High Tech */
+.solo-page .simple-header .college-block h3 {
+    font-size: 15px !important;
+    margin: 0 !important;
+}
+
+/* Dr. Rangarajan Dr. Sakunthala Engineering College */
+.solo-page .simple-header .college-block p {
+    font-size: 11px !important;
+    margin: 0 !important;
+}
+
+/* An Autonomous Institution */
+.solo-page .simple-header .college-block span {
+    font-size: 10px !important;
+    margin: 0 !important;
+}
+
+/* Center aavishkaar text */
+.solo-page .simple-header .fest-title {
+    font-size: 22px !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+}
+
+/* ================= SOLO PAGE — FORCE COLLEGE TEXT VISIBILITY ================= */
+/* Do NOT change bar height, only shrink text */
+/* Home page unaffected */
+
+.solo-page .simple-header .college-block {
+    line-height: 1 !important;
+}
+
+/* Vel Tech High Tech */
+.solo-page .simple-header .college-block h3 {
+    font-size: 14px !important;
+    margin: 0 !important;
+}
+
+/* Dr. Rangarajan Dr. Sakunthala Engineering College */
+.solo-page .simple-header .college-block p {
+    font-size: 10px !important;
+    margin: 0 !important;
+}
+
+/* An Autonomous Institution */
+.solo-page .simple-header .college-block span {
+    font-size: 9px !important;
+    margin: 0 !important;
+}
+
+/* ================= SOLO PAGE — FORCE HEADER CONTENT VISIBLE ================= */
+/* NO height change | ONLY visibility fix */
+
+/* ================= SOLO PAGE — FORCE COLLEGE TEXT INSIDE BAR ================= */
+/* Left side, inside blue bar, bar height unchanged */
+
+
+/* LEFT: College block */
+.solo-page .simple-header .college-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* 🔥 keep text INSIDE bar */
+    max-width: 320px;
+}
+
+/* Text sizes — small but visible */
+.solo-page .simple-header .college-block h3 {
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.solo-page .simple-header .college-block p {
+    font-size: 10px;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.solo-page .simple-header .college-block span {
+    font-size: 9px;
+    margin: 0;
+    line-height: 1.1;
+}
+
+/* CENTER: Fest title stays centered */
+.solo-page .simple-header .fest-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 22px;
+}
+
+/* ================= SOLO PAGE — FORCE NAVBAR HEIGHT FIX ================= */
+/* Home page NOT affected */
+
+.solo-page .simple-header .college-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ================= SOLO PAGE — FINAL HEADER FIX ================= */
+/* Home page NOT affected */
+
+.solo-page .simple-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+
+    background: #1a1d4d;
+
+    padding: 6px 24px;
+    /* 👈 same feel as home navbar */
+    height: auto;
+    /* 👈 NO forced height */
+}
+
+/* LEFT: College text (fully inside bar) */
+.solo-page .simple-header .college-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.1;
+}
+
+/* Text sizes — small but fully visible */
+.solo-page .simple-header .college-block h3 {
+    font-size: 14px;
+    margin: 0;
+}
+
+.solo-page .simple-header .college-block p {
+    font-size: 10px;
+    margin: 0;
+}
+
+.solo-page .simple-header .college-block span {
+    font-size: 9px;
+    margin: 0;
+}
+
+/* CENTER: aavishkaar text */
+.solo-page .simple-header .fest-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* ================= SOLO PAGE — REMOVE CURVED BACKGROUND ================= */
+/* Home page NOT affected */
+
+.solo-page body {
+    background:
+        linear-gradient(135deg, #05010f, #12002b, #05010f) !important;
+}
+
+.solo-page .navbar,
+.solo-page .simple-header {
+    background: #1a1d4d !important;
+    /* solid blue */
+    backdrop-filter: none !important;
+}
+
+/* ================= SOLO PAGE — FLAT HEADER FIX ================= */
+/* This removes the curved background under the header */
+
+.solo-page .solo-header-fix {
+    height: 56px;
+    /* navbar-like height */
+    width: 100%;
+    background: #1a1d4d;
+    /* SAME blue as header */
+    position: relative;
+    z-index: 1;
+}
+
+/* Push hero down so it starts AFTER the flat strip */
+.solo-page .hero {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* ================= SOLO PAGE — FINAL BAR FIX (NO CURVE, NO EXTRA SPACE) ================= */
+
+.solo-page {
+    background: #05010f !important;
+    /* kill radial curve illusion */
+}
+
+/* Header bar */
+.solo-page .simple-header {
+    background: #1a1d4d !important;
+    padding: 6px 24px !important;
+    /* navbar-like height */
+    align-items: center;
+}
+
+/* REMOVE any gap below header */
+.solo-page .simple-header+* {
+    margin-top: 0 !important;
+}
+
+/* College text fully inside bar */
+.solo-page .simple-header .college-block {
+    margin: 0 !important;
+    line-height: 1.1;
+}
+
+.solo-page .simple-header .college-block h3 {
+    font-size: 14px;
+    margin: 0;
+}
+
+.solo-page .simple-header .college-block p {
+    font-size: 10px;
+    margin: 0;
+}
+
+.solo-page .simple-header .college-block span {
+    font-size: 9px;
+    margin: 0;
+}
+
+/* Center aavishkaar */
+.solo-page .simple-header .fest-title {
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* ================= SOLO DANCE PAGE — FULL BLUE BACKGROUND ================= */
+/* Home page NOT affected */
+
+.solo-page {
+    background: #1a1d4d !important;
+    /* same deep blue as header */
+}
+
+/* Remove any gradient / glow layers */
+.solo-page body {
+    background: #1a1d4d !important;
+}
+
+/* Ensure sections don’t reintroduce gradients */
+.solo-page section,
+.solo-page .hero,
+.solo-page .event-detail {
+    background: transparent !important;
+}
+
+/* ================= SOLO PAGE BACKGROUND FIX ================= */
+/* Home page NOT affected */
+
+.solo-page {
+    background: #1a265a !important;
+    /* same clean blue */
+}
+
+.solo-page body {
+    background: #1a265a !important;
+}
+
+/* ================= SOLO PAGE FOOTER FULL WIDTH FIX ================= */
+/* Home page NOT affected */
+
+.solo-page .footer-content {
+    max-width: 100% !important;
+    /* 🔥 full width */
+    margin: 0 !important;
+    padding: 60px 40px;
+    background: #1a1d4d;
+    /* same dark color */
+}
+
+/* FORCE FOOTER TO LOOK LIKE IMAGE-2 */
+.footer-content,
+.footer-section {
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ================= FOOTER BOTTOM FLUSH FIX ================= */
+
+/* Remove any extra space below footer */
+body.solo-page {
+    margin: 0;
+    padding: 0;
+}
+
+/* Make footer stick to bottom cleanly */
+.solo-footer {
+    margin-bottom: 0 !important;
+    padding-bottom: 60px;
+}
+
+/* Prevent background from showing below footer */
+html,
+body {
+    background: #1a1d4d;
+}
+
+/* Remove extra space before footer */
+.solo-page section:last-of-type {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* ===== SOLO FOOTER FINAL ALIGNMENT FIX ===== */
+
+/* Keep menu at top center */
+.solo-footer-menu {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 35px;
+    /* ⬅ space BELOW menu */
+}
+
+/* Push contact & address DOWN */
+.solo-footer p {
+    display: block;
+    text-align: center;
+    margin: 14px auto;
+    /* ⬅ vertical spacing */
+    max-width: 900px;
+    line-height: 1.6;
+}
+
+/* ================= BACK BUTTON (EVENT & SOLO PAGES) ================= */
+
+.back-btn {
+    position: fixed;
+    top: 80px;
+    left: 16px;
+    z-index: 9999;
+
+    padding: 10px 18px;
+    border-radius: 30px;
+
+    background: rgba(0, 0, 0, 0.6);
+    color: #ffd700;
+
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+    backdrop-filter: blur(6px);
+}
+
+.back-btn:hover {
+    background: #ffd700;
+    color: #1a1d4d;
+    transform: scale(1.08);
+}
+
+@media (max-width: 768px) {
+    .back-btn {
+        font-size: 14px;
+        padding: 8px 14px;
+    }
+}
+
+/* ================= EVENTS PAGE — SAME HEADER AS SOLO ================= */
+
+.events-page .simple-header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+
+    background: #1a1d4d;
+    padding: 6px 24px;
+
+    display: flex;
+    align-items: center;
+}
+
+/* Keep college text visible */
+.events-page .simple-header .college-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.1;
+}
+
+.events-page .simple-header .college-block h3 {
+    font-size: 14px;
+    margin: 0;
+}
+
+.events-page .simple-header .college-block p {
+    font-size: 10px;
+    margin: 0;
+}
+
+.events-page .simple-header .college-block span {
+    font-size: 9px;
+    margin: 0;
+}
+
+/* Center aavishkaar text */
+.events-page .simple-header .fest-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* ===== INDEX NAVBAR COLLEGE NAME — CENTERED TEXT INSIDE LEFT BLOCK ===== */
+
+.home-page .nav-college {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    text-align: center;
+    /* 🔥 THIS centers text like your diagram */
+    padding-left: 20px;
+    /* space from navbar left */
+    padding-right: 20px;
+
+    max-width: 480px;
+    /* keeps text balanced */
+}
+
+/* Vel Tech High Tech */
+.home-page .nav-college-main {
+    font-family: "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #d4af37;
+    margin-bottom: 2px;
+}
+
+/* Full college name */
+.home-page .nav-college-sub {
+    font-family: "Times New Roman", serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #d4af37;
+    line-height: 1.25;
+}
+
+/* Autonomous line */
+.home-page .nav-college-tag {
+    font-family: "Times New Roman", serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ff8c00;
+    margin-top: 2px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .home-page .nav-college {
+        max-width: 260px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .home-page .nav-college-main {
+        font-size: 16px;
+    }
+
+    .home-page .nav-college-sub {
+        font-size: 11px;
+    }
+
+    .home-page .nav-college-tag {
+        font-size: 10px;
+    }
+}
+
+/* ================= SOLO-DANCE BAR — COLOR ONLY FIX ================= */
+/* NO layout, NO size, ONLY colors */
+
+.solo-page .college-block h3 {
+    color: #d4af37 !important;
+    /* GOLD */
+}
+
+.solo-page .college-block p {
+    color: #d4af37 !important;
+    /* GOLD */
+}
+
+.solo-page .college-block span {
+    color: #f97316 !important;
+    /* ORANGE */
+}
+
+/* ================= EVENTS PAGE LAYOUT FIX ================= */
+
+/* Section titles like "Solo Dance", "Group Dance" */
+.event-subtitle {
+    text-align: center;
+    font-size: 28px;
+    color: #ffd700;
+    margin: 60px 0 30px;
+}
+
+/* SINGLE CARD ROW (Solo Dance) */
+.events-grid.single {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: auto;
+}
+
+/* TWO CARD ROW (Group Dance + future event) */
+.events-grid.double {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* Empty future card */
+.empty-card {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    pointer-events: none;
+}
+
+/* EVENTS GRID */
+.events-grid {
+    display: grid;
+    gap: 40px;
+    justify-content: center;
+    margin-bottom: 80px;
+}
+
+/* SOLO DANCE – ONE CARD */
+.events-grid.single {
+    grid-template-columns: 1fr;
+}
+
+/* GROUP EVENTS – TWO CARDS SIDE BY SIDE */
+.events-grid.double {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 80px;
+    /* 👈 controls space between Group Dance & Connexions */
+}
+
+
+/* EVENT CARD */
+.event-card {
+    background: #1a2b5f;
+    padding: 20px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.event-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.event-name {
+    color: gold;
+    margin-top: 12px;
+    font-size: 20px;
+}
+
+/* REMOVE LINK UNDERLINE */
+.event-card-link {
+    text-decoration: none;
+}
+
+/* 3 cards in a row for Solo Events */
+.events-grid.triple {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 30px;
+}
+
+/* empty future card */
+.event-card.empty-card {
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Prevent home navbar styles from affecting other pages */
+body:not(.home-page) .navbar {
+    display: none;
+}
+
+/* Ensure simple header starts at top */
+.simple-header {
+    margin-top: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.events-grid.triple {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+}
+
+@media (max-width: 768px) {
+    .events-grid.triple {
+        gap: 30px;
+        flex-direction: column;
+    }
+}
+
+/* =====================================
+   UNIVERSAL MOBILE OVERRIDE – FINAL
+   ===================================== */
+@media (max-width: 768px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    /* EVENTS GRID – FORCE CLEAN MOBILE */
+    .events-grid,
+    .events-grid.triple {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 24px !important;
+        padding: 0 16px !important;
+    }
+
+    /* EACH EVENT LINK FULL WIDTH */
+    .event-card-link {
+        width: 100% !important;
+        max-width: 420px !important;
+    }
+
+    /* EVENT CARD */
+    .event-card {
+        width: 100% !important;
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    /* IMAGE */
+    .event-card img {
+        width: 100% !important;
+        height: auto !important;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* EVENT NAME */
+    .event-name {
+        text-align: center;
+        font-size: 18px;
+        margin: 12px 0 6px;
+    }
+
+}
+
+/* ===============================
+   MOBILE HEADER CLEANUP
+   =============================== */
+@media (max-width: 768px) {
+
+    /* Hide college name lines */
+    .college-name,
+    .college-title,
+    .college-subtitle,
+    .institute-name,
+    .autonomous-text {
+        display: none !important;
+    }
+
+    /* Ensure AAVISHKAAR 2026 stays visible & centered */
+    .aavishkaar-title,
+    .event-title,
+    .site-title {
+        display: block !important;
+        text-align: center;
+        font-size: 22px;
+        line-height: 1.2;
+    }
+}
+
+/* =====================================
+   MOBILE: SHOW ONLY AAVISHKAAR 2026
+   ===================================== */
+@media (max-width: 768px) {
+
+    /* Hide college name block */
+    .college-block {
+        display: none !important;
+    }
+
+    /* Center and emphasize fest title */
+    .fest-title {
+        display: block !important;
+        width: 100%;
+        text-align: center;
+        font-size: 22px;
+        line-height: 1.2;
+        margin: 10px 0;
+    }
+
+    /* Header spacing fix */
+    .simple-header {
+        padding: 12px 0;
+    }
+}
+
+/* =====================================
+   MOBILE HEADER HEIGHT & CLARITY FIX
+   ===================================== */
+@media (max-width: 768px) {
+
+    .simple-header {
+        padding: 18px 0 20px 0;
+        /* increases bar height */
+        min-height: 60px;
+        /* ensures enough space */
+    }
+
+    .fest-title {
+        font-size: 24px;
+        /* clearer text */
+        line-height: 1.3;
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+
+}
+
+/* ===== FINAL BUTTON ROW ALIGN FIX ===== */
+.buttons {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* 👈 ALL items same vertical center */
+    gap: 30px;
+    margin: 40px 0;
+}
+
+/* ===== PLAY BUTTON SIZE + ALIGN FIX ===== */
+.watch-btn {
+    width: 64px;
+    /* ⬅ same visual weight as buttons */
+    height: 64px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    /* 👈 center triangle vertically */
+    justify-content: center;
+
+    font-size: 22px;
+    /* ⬅ reduce play size */
+    line-height: 1;
+    /* 👈 IMPORTANT */
+    padding-left: 3px;
+    /* slight optical center for ▶ */
+}
+
+/* ===============================
+   ABOUT US PAGE – BASE
+================================ */
+
+.about-page {
+    background: #1a1d4d;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* ===============================
+   FIXED TOP HEADER (BLUE BAR)
+================================ */
+
+.about-header-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: #1a1d4d;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 3000;
+}
+
+/* LEFT – COLLEGE NAME */
+.about-college {
+    position: absolute;
+    left: 30px;
+    line-height: 1.2;
+}
+
+.about-college-main {
+    font-family: "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #d4af37;
+}
+
+.about-college-sub {
+    font-size: 13px;
+    color: #d4af37;
+}
+
+.about-college-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f97316;
+}
+
+/* CENTER – AAVISHKAAR */
+.about-fest {
+    font-family: 'Samarkan', serif;
+    font-size: 42px;
+    color: white;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+/* RIGHT – LOGO */
+.about-logo img {
+    position: absolute;
+    right: 30px;
+    height: 48px;
+}
+
+/* ===============================
+   YELLOW NAV BAR
+================================ */
+
+.about-yellow-nav {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: 50px;
+
+    background: #facc15;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+
+    z-index: 2999;
+}
+
+.about-yellow-nav a {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e1b4b;
+}
+
+.about-yellow-nav a.active {
+    color: #000;
+    border-bottom: 2px solid #000;
+}
+
+/* ===============================
+   CONTENT OFFSET
+================================ */
+
+.about-page {
+    padding-top: 130px;
+    /* blue + yellow */
+}
+
+/* ===============================
+   ABOUT HEADER
+================================ */
+
+.about-header {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-header h1 {
+    color: #ffd700;
+    font-size: 46px;
+    margin-bottom: 18px;
+}
+
+.about-intro {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #e0e0e0;
+}
+
+/* ===============================
+   LEADERS SECTION
+================================ */
+
+.about-leader {
+    max-width: 1100px;
+    margin: 70px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.leader-img img {
+    width: 100%;
+    border-radius: 16px;
+}
+
+.leader-content h2 {
+    color: #ffd700;
+    font-size: 30px;
+}
+
+.leader-content h4 {
+    margin: 8px 0;
+    font-weight: 500;
+}
+
+.leader-content p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* ===============================
+   ORGANIZING TEAM
+================================ */
+
+.team-section {
+    text-align: center;
+    max-width: 1100px;
+    margin: 80px auto;
+}
+
+.team-section h2 {
+    color: #ffd700;
+    font-size: 36px;
+}
+
+.team-section img {
+    width: 100%;
+    border-radius: 16px;
+    margin: 30px 0;
+}
+
+.team-section p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+
+.footer {
+    background: #0f172a;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.footer-menu a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+.footer-menu a:hover {
+    color: #ffd700;
+}
+
+.footer p {
+    margin: 10px 0;
+}
+
+.footer a {
+    color: #ffd700;
+}
+
+/* ===============================
+   MOBILE FIX
+================================ */
+
+@media (max-width: 768px) {
+
+    /* Hide college name */
+    .about-college {
+        display: none;
+    }
+
+    /* Header */
+    .about-header-fixed {
+        height: 60px;
+    }
+
+    .about-fest {
+        font-size: 26px;
+    }
+
+    /* Yellow bar */
+    .about-yellow-nav {
+        top: 60px;
+        height: 46px;
+    }
+
+    .about-yellow-nav a {
+        font-size: 13px;
+    }
+
+    /* Content spacing */
+    .about-page {
+        padding-top: 115px;
+    }
+
+    /* About text */
+    .about-header h1 {
+        font-size: 28px;
+    }
+
+    .about-intro {
+        font-size: 15px;
+        padding: 0 14px;
+    }
+
+    /* Leaders – photo first */
+    .about-leader {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .leader-img img {
+        max-width: 320px;
+        margin: auto;
+    }
+
+    .leader-content h2 {
+        font-size: 24px;
+    }
+
+    .leader-content p {
+        font-size: 15px;
+    }
+}
+
+/* ===============================
+   HOME PAGE – SIMPLE FOOTER
+================================ */
+
+.simple-footer {
+    background: #162a5c;
+    /* deep blue */
+    text-align: center;
+    padding: 60px 20px 50px;
+    color: white;
+}
+
+/* TOP MENU */
+.footer-top-menu {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.footer-top-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.footer-top-menu a:hover {
+    color: #ffd700;
+}
+
+/* CONTACT & ADDRESS */
+.footer-line {
+    font-size: 18px;
+    margin: 18px 0;
+    line-height: 1.6;
+}
+
+.footer-line span {
+    color: #ffd700;
+    font-weight: 700;
+}
+
+/* GOOGLE MAP LINK */
+.footer-map {
+    display: inline-block;
+    margin-top: 22px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffd700;
+    text-decoration: none;
+}
+
+.footer-map:hover {
+    text-decoration: underline;
+}
+
+/* ===============================
+   MOBILE FOOTER FIX
+================================ */
+
+@media(max-width:768px) {
+
+    .simple-footer {
+        padding: 40px 16px;
+    }
+
+    .footer-top-menu {
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .footer-top-menu a {
+        font-size: 16px;
+    }
+
+    .footer-line {
+        font-size: 16px;
+    }
+
+    .footer-map {
+        font-size: 18px;
+    }
+}
+
+.hero-nav {
+    position: fixed;
+    /* 🔥 IMPORTANT */
+    top: 70px;
+    /* black navbar height */
+    left: 0;
+    width: 100%;
+
+    z-index: 999;
+    background: #facc15;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+
+    padding: 14px 0;
+}
+
+.home-page .hero {
+    padding-top: 140px;
+    /* black + yellow navbar */
+}
+
+@media (max-width: 768px) {
+    .hero-nav {
+        top: 56px;
+    }
+
+    .home-page .hero {
+        padding-top: 112px;
+    }
+}
+
+/* ===== LIGHTBOX BASE ===== */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+}
+
+/* ===== BLURRED BACKGROUND ===== */
+.lightbox-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(18px) brightness(0.55);
+    transform: scale(1.1);
+    z-index: 1;
+}
+
+/* DARK OVERLAY */
+.lightbox-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+/* ===== CENTER IMAGE ===== */
+#lightboxImage {
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 14px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+    z-index: 2;
+    position: relative;
+}
+
+/* ===== CLOSE BUTTON ===== */
+.lightbox .close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+    z-index: 3;
+}
+
+/* ===== ARROWS ===== */
+.lightbox .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 55px;
+    color: white;
+    cursor: pointer;
+    z-index: 3;
+    user-select: none;
+}
+
+.lightbox .arrow.left {
+    left: 30px;
+}
+
+.lightbox .arrow.right {
+    right: 30px;
+}
+
+/* ===== MOBILE FIX ===== */
+@media(max-width:768px) {
+    #lightboxImage {
+        max-width: 92%;
+        max-height: 70%;
+    }
+
+    .lightbox .arrow {
+        font-size: 40px;
+    }
+}
+
+/* ===== GLOBAL BACKGROUND VIDEO ===== */
+.video-bg {
+    position: fixed;
+    /* 🔥 MAIN KEY */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -10;
+    /* 🔥 behind everything */
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.video-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.35);
+}
+
+/* ===== REMOVE BODY BACKGROUND ===== */
+.home-page body,
+body.home-page {
+    background: transparent !important;
+}
+
+/* ===== REMOVE BLUE BACKGROUND SECTIONS ===== */
+.home-page .process-section,
+.home-page .about-section,
+.home-page .footer,
+.home-page .footer-content,
+.home-page .footer-section {
+    background: transparent !important;
+}
+
+/* ===== CONTENT ABOVE VIDEO ===== */
+.navbar,
+.hero,
+.process-section,
+.about-section,
+.gallery-section,
+.footer {
+    position: relative;
+    z-index: 5;
+}
+
+/* ===== GLOBAL DARK OVERLAY ===== */
+.home-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: -5;
+}
+
+/* GAP BETWEEN COUNTDOWN AND DESCRIPTION */
+.countdown-box {
+    margin-bottom: 60px;
+}
+
+/* ================= COUNTDOWN TO CONCERT ================= */
+
+.countdown-section {
+    text-align: center;
+    margin: 80px auto;
+}
+
+.countdown-title {
+    color: #d1d1d1;
+    letter-spacing: 2px;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.countdown-date {
+    color: #ffd700;
+    font-size: 28px;
+    margin-bottom: 35px;
+}
+
+.countdown-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.time-box {
+    background: #111;
+    width: 120px;
+    height: 120px;
+    border-radius: 14px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+}
+
+.time-box span {
+    font-size: 42px;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.time-box p {
+    margin-top: 6px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #cfcfcf;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .time-box {
+        width: 90px;
+        height: 90px;
+    }
+
+    .time-box span {
+        font-size: 30px;
+    }
+}
+
+.promo-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+}
+
+.promo-bg {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.promo-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    max-width: 800px;
+}
+
+.promo-video video {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.close {
+    position: absolute;
+    top: -18px;
+    right: -18px;
+    width: 44px;
+    height: 44px;
+    background: #ff6d00;
+    /* orange */
+    color: #ffffff;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: 900;
+    cursor: pointer;
+
+    /* CENTER × INSIDE CIRCLE */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 99999;
+    box-shadow: 0 0 15px rgba(255, 109, 0, 0.9);
+    line-height: 1;
+}
+
+/* ===== YELLOW BAR STICKY BELOW NAVBAR ===== */
+.hero-nav {
+    position: sticky;
+    top: 70px;
+    /* 🔥 navbar height */
+
+    z-index: 90;
+
+    width: 100%;
+    background: #facc15;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+
+    padding: 14px 0;
+    margin: 0;
+    /* 🔥 remove gap */
+}
+
+
+
+.hero-nav a {
+    text-decoration: none;
+    color: #1e1b4b;
+}
+
+.hero-nav a:hover {
+    color: #000;
+}
+
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Segoe UI, sans-serif;
+}
+
+/* ================= BODY ================= */
+body {
+    background: #050814;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* ================= BACKGROUND VIDEO ================= */
+#bg-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -3;
+    filter: brightness(0.38) contrast(1.25) saturate(1.25);
+}
+
+/* ================= CINEMATIC OVERLAY (NOT ALL BLUE) ================= */
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 15% 25%, rgba(160, 80, 255, .28), transparent 40%),
+        radial-gradient(circle at 85% 35%, rgba(255, 60, 180, .22), transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(127, 252, 255, .20), transparent 50%),
+        linear-gradient(to bottom,
+            rgba(5, 8, 20, .85),
+            rgba(5, 8, 20, .6),
+            rgba(5, 8, 20, .9));
+    animation: bgFloat 18s ease-in-out infinite alternate;
+}
+
+@keyframes bgFloat {
+    from {
+        background-position: 0% 0%
+    }
+
+    to {
+        background-position: 100% 100%
+    }
+}
+
+/* ================= BACK BUTTON ================= */
+.back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 10px 16px;
+    background: #0b1228;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    z-index: 10;
+    box-shadow: 0 0 16px rgba(160, 80, 255, .6);
+}
+
+/* ================= EVENTS SECTION ================= */
+.events {
+    position: relative;
+    z-index: 5;
+    padding: 100px 10%;
+    background: transparent;
+    /* 🔥 VERY IMPORTANT */
+}
+
+
+/* ================= OUR EVENTS TITLE (GRADIENT SHIMMER) ================= */
+.title h2 {
+    font-size: 56px;
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg,
+            #ffffff,
+            #7ffcff,
+            #ff6bd6,
+            #b38bff,
+            #ffffff);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: titleGlow 6s ease infinite;
+}
+
+@keyframes titleGlow {
+    0% {
+        background-position: 0%
+    }
+
+    100% {
+        background-position: 100%
+    }
+}
+
+/* subtitle */
+.section-line {
+    text-align: center;
+    max-width: 850px;
+    margin: 14px auto 70px;
+    color: #e6ecff;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* ================= DAY HEADER ================= */
+.day-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin: 90px 0 10px;
+}
+
+.day-header h3 {
+    font-size: 38px;
+    font-weight: 800;
+    color: #7ffcff;
+    text-shadow:
+        0 0 18px rgba(127, 252, 255, .9),
+        0 0 36px rgba(255, 60, 180, .7);
+}
+
+.day-icon {
+    font-size: 36px;
+    color: #ff4db8;
+    filter: drop-shadow(0 0 16px rgba(255, 60, 180, .9));
+}
+
+/* day description */
+.day-line {
+    text-align: center;
+    max-width: 780px;
+    margin: 12px auto 55px;
+    color: #cfe0ff;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ================= SOLO / DUO / GROUP TITLES ================= */
+.title h4 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 65px 0 35px;
+    text-align: center;
+    color: #d6b7ff;
+    text-shadow:
+        0 0 18px rgba(160, 80, 255, .9),
+        0 0 40px rgba(160, 80, 255, .6);
+}
+
+/* ================= EVENT CARD ================= */
+.event-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 26px;
+    border-radius: 18px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+
+    background: rgba(10, 14, 30, .95);
+    border: 1.6px solid rgba(160, 80, 255, .5);
+    box-shadow:
+        0 22px 50px rgba(0, 0, 0, .65),
+        inset 0 0 22px rgba(160, 80, 255, .2);
+
+    transition: .35s ease;
+}
+
+.event-row:hover {
+    transform: translateY(-8px);
+    border-color: #ff4db8;
+    background:
+        linear-gradient(135deg,
+            rgba(160, 80, 255, .18),
+            rgba(255, 60, 180, .18),
+            rgba(127, 252, 255, .18)),
+        rgba(10, 14, 30, .95);
+    box-shadow:
+        0 0 0 2px rgba(255, 60, 180, .45),
+        0 0 60px rgba(160, 80, 255, .8),
+        0 30px 70px rgba(0, 0, 0, .8);
+}
+
+/* image */
+.event-row img {
+    width: 300px;
+    height: 165px;
+    object-fit: cover;
+    box-shadow:
+        0 0 0 2px rgba(255, 255, 255, .08),
+        0 0 30px rgba(160, 80, 255, .45);
+}
+
+/* info */
+.info {
+    padding: 26px;
+}
+
+.info h3 {
+    font-size: 22px;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, .3);
+}
+
+.event-line {
+    margin-top: 6px;
+    font-size: 15px;
+    color: #e6ecff;
+    line-height: 1.5;
+}
+
+/* ================= SOLO PAGE ================= */
+body.solo-page {
+    background: #050814;
+}
+
+/* header */
+.simple-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 6%;
+    background: rgba(5, 10, 25, .78);
+    backdrop-filter: blur(10px);
+    border-bottom: 1.5px solid rgba(160, 80, 255, .5);
+}
+
+.college-block h3 {
+    color: #ff4db8;
+    font-size: 18px
+}
+
+.college-block p,
+.college-block span {
+    font-size: 12px;
+    color: #cfe0ff
+}
+
+.fest-title {
+    font-size: 20px;
+    letter-spacing: 2px;
+    font-weight: 900;
+    color: #7ffcff;
+    text-shadow: 0 0 16px rgba(127, 252, 255, .9);
+}
+
+/* solo event title */
+.event-title {
+    margin: 80px 0 45px;
+    text-align: center;
+    font-size: 54px;
+    font-weight: 900;
+    background: linear-gradient(90deg,
+            #ffffff,
+            #ff6bd6,
+            #7ffcff,
+            #b38bff,
+            #ffffff);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: titleGlow 5s linear infinite;
+}
+
+/* solo image */
+.event-image {
+    display: block;
+    margin: 0 auto 60px;
+    width: 75%;
+    max-width: 720px;
+    border-radius: 22px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, .75);
+}
+
+/* glass boxes */
+.event-box,
+.coordinator-card,
+.prize-box,
+.event-finance {
+    background: rgba(10, 14, 30, .96);
+    backdrop-filter: blur(8px);
+    border-radius: 22px;
+    border: 1.6px solid rgba(160, 80, 255, .5);
+    padding: 32px;
+    margin: 45px auto;
+    max-width: 900px;
+}
+
+/* section titles */
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    color: #7ffcff;
+    margin-bottom: 22px;
+    text-shadow: 0 0 20px rgba(127, 252, 255, .8);
+}
+
+/* text */
+.event-description,
+.rules-box p,
+.prize-box p,
+.fee-text,
+.deadline-text,
+.onspot-text {
+    color: #e6ecff;
+}
+
+/* coordinators */
+.coordinator-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    max-width: 900px;
+    margin: 45px auto;
+}
+
+.coordinator-card h3 {
+    color: #ff4db8
+}
+
+.coordinator-card p {
+    color: #e6ecff
+}
+
+/* ================= REGISTER BUTTON (PULSE) ================= */
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 28px rgba(255, 60, 180, .8)
+    }
+
+    50% {
+        box-shadow: 0 0 70px rgba(127, 252, 255, 1)
+    }
+
+    100% {
+        box-shadow: 0 0 28px rgba(255, 60, 180, .8)
+    }
+}
+
+.btn.orange {
+    background: linear-gradient(135deg, #ff4db8, #a050ff);
+    color: #fff;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-weight: 900;
+    text-decoration: none;
+    animation: pulseGlow 2.8s infinite;
+}
+
+/* ================= FOOTER ================= */
+.solo-footer {
+    margin-top: 90px;
+    padding: 45px 10%;
+    text-align: center;
+    background: rgba(5, 10, 25, .88);
+    border-top: 1.5px solid rgba(160, 80, 255, .5);
+}
+
+.solo-footer-menu a {
+    margin: 0 14px;
+    color: #ff4db8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* ================= SCROLL ANIMATION ================= */
+.animate-item {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: .8s ease;
+}
+
+.animate-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px) {
+    .title h2 {
+        font-size: 40px
+    }
+
+    .event-title {
+        font-size: 38px
+    }
+
+    .event-row {
+        flex-direction: column
+    }
+
+    .event-row img {
+        width: 100%;
+        height: 200px
+    }
+}
+
+/* ================= SOLO DANCE TITLE ANIMATION ================= */
+
+body.solo-page .event-title {
+    position: relative;
+    z-index: 10;
+    margin-top: 90px;
+    text-align: center;
+
+    font-size: 56px;
+    font-weight: 900;
+    color: #ffffff;
+
+    /* clean look */
+    text-shadow: none;
+    -webkit-text-stroke: 1px #00cfff;
+
+    /* animation */
+    animation: soloPulse 2.5s ease-in-out infinite;
+}
+
+/* animation keyframes */
+@keyframes soloPulse {
+    0% {
+        transform: scale(1);
+        letter-spacing: 2px;
+        opacity: 0.85;
+    }
+
+    50% {
+        transform: scale(1.05);
+        letter-spacing: 4px;
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        letter-spacing: 2px;
+        opacity: 0.85;
+    }
+}
+
+/* ================= COMMON BACK BUTTON ================= */
+.back-btn {
+    position: fixed;
+    top: 60px;
+    /* 👈 idhu dhaan main change (20 → 60) */
+    left: 20px;
+    z-index: 1000;
+
+    padding: 10px 18px;
+    border-radius: 10px;
+
+    background: rgba(0, 0, 0, 0.75);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+
+    transition: all 0.3s ease;
+}
+
+/* hover effect */
+.back-btn:hover {
+    transform: translateY(-2px);
+    background: #ffffff;
+    color: #000000;
+}
+
+/* ================= MOBILE VERSION (ALL PAGES) ================= */
+@media (max-width:768px) {
+
+    /* -------- GENERAL -------- */
+    body {
+        overflow-x: hidden;
+    }
+
+    /* -------- BACK BUTTON -------- */
+    .back-btn {
+        top: 80px;
+        /* header overlap illa */
+        left: 14px;
+        padding: 8px 14px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+
+    /* -------- AAVISHKAAR TITLE (HEADER) -------- */
+    body.solo-page .fest-title {
+        font-size: 16px;
+        letter-spacing: 1.5px;
+    }
+
+    /* -------- SOLO DANCE MAIN TITLE -------- */
+    body.solo-page .event-title {
+        font-size: 34px;
+        /* desktop 56 → mobile 34 */
+        margin-top: 110px;
+        letter-spacing: 1.5px;
+        -webkit-text-stroke: 0.8px #00cfff;
+    }
+
+    /* animation subtle on mobile */
+    body.solo-page .event-title {
+        animation: soloPulseMobile 3s ease-in-out infinite;
+    }
+
+    @keyframes soloPulseMobile {
+        0% {
+            transform: scale(1);
+            opacity: 0.9;
+        }
+
+        50% {
+            transform: scale(1.03);
+            opacity: 1;
+        }
+
+        100% {
+            transform: scale(1);
+            opacity: 0.9;
+        }
+    }
+
+    /* -------- EVENT IMAGE -------- */
+    body.solo-page .event-image {
+        width: 95%;
+        margin: 30px auto 40px;
+    }
+
+    /* -------- CONTENT BOXES -------- */
+    body.solo-page .event-box,
+    body.solo-page .coordinator-card,
+    body.solo-page .prize-box,
+    body.solo-page .event-finance {
+        padding: 18px;
+        margin: 20px 12px;
+    }
+
+    /* -------- SECTION TITLES -------- */
+    body.solo-page .section-title {
+        font-size: 20px;
+    }
+
+    /* -------- TEXT -------- */
+    body.solo-page p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+}
+
+/* ================= SOLO DANCE PAGE FULL BLACK FIX ================= */
+body.solo-page {
+    background: #000000 !important;
+    color: #ffffff;
+}
+
+/* full page background sections */
+body.solo-page section,
+body.solo-page .event-detail,
+body.solo-page .event-ref-page {
+    background: #000000 !important;
+}
+
+/* header (top blue bar) -> black */
+body.solo-page .simple-header {
+    background: #000000 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* any container / wrapper */
+body.solo-page .container,
+body.solo-page .wrapper {
+    background: #000000 !important;
+}
+
+/* remove blue gradients if any */
+body.solo-page * {
+    background-image: none !important;
+}
+
+/* ================= SOLO DANCE PAGE – CLEAR TEXT FIX ================= */
+
+/* full black background */
+body.solo-page {
+    background: #000000 !important;
+    color: #ffffff;
+}
+
+/* remove blur / glow effects everywhere */
+body.solo-page * {
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* ===== AAVISHKAAR (TOP CENTER TEXT) ===== */
+body.solo-page .fest-title {
+    color: #ffffff !important;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: none !important;
+    /* NO BLUR */
+}
+
+/* ===== SOLO DANCE TITLE ===== */
+body.solo-page .event-title {
+    position: relative;
+    z-index: 10;
+    margin-top: 90px;
+    text-align: center;
+
+    font-size: 56px;
+    font-weight: 900;
+    color: #ffffff !important;
+
+    text-shadow: none !important;
+    /* SHARP TEXT */
+    -webkit-text-stroke: 1px #00cfff;
+    /* clean outline */
+}
+
+/* header pure black */
+body.solo-page .simple-header {
+    background: #000000 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* poster behind title */
+body.solo-page .event-image {
+    position: relative;
+    z-index: 2;
+}
+
+/* disable any video/overlay */
+body.solo-page .video-bg,
+body.solo-page .bg-overlay {
+    display: none !important;
+}
+
+/* ================= LOADER ================= */
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #05010f;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* COLOURFUL BIG LOADING TEXT */
+#loader p {
+    margin-top: 25px;
+    font-size: 72px;
+    /* 🔥 perusaa */
+    font-weight: 900;
+    letter-spacing: 10px;
+    text-transform: uppercase;
+
+    background: linear-gradient(90deg,
+            #ff004c,
+            #ff8c00,
+            #ffee00,
+            #00ff85,
+            #00c3ff,
+            #7a00ff,
+            #ff004c);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: rainbowMove 3s linear infinite,
+        pulse 1.5s ease-in-out infinite;
+}
+
+/* Rainbow movement */
+@keyframes rainbowMove {
+    0% {
+        background-position: 0%
+    }
+
+    100% {
+        background-position: 300%
+    }
+}
+
+/* Zoom pulse */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.7
+    }
+
+    50% {
+        transform: scale(1.12);
+        opacity: 1
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.7
+    }
+}
+
+/* SPINNER */
+.spinner {
+    width: 90px;
+    height: 90px;
+    border: 10px solid rgba(255, 255, 255, 0.15);
+    border-top: 10px solid #ffcc00;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+/* Mobile adjust */
+@media(max-width:768px) {
+    #loader p {
+        font-size: 38px;
+        letter-spacing: 5px;
+    }
+}
+
+/* ================= ABOUT PAGE STYLES ================= */
+.about-leader {
+    display: flex;
+    align-items: center;
+    background: rgba(10, 5, 25, 0.6);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+    gap: 30px;
+}
+
+.about-leader .leader-img img {
+    width: 150px;
+    height: auto;
+    border-radius: 12px;
+    border: 2px solid #ffd700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.about-leader .leader-content {
+    text-align: left;
+}
+
+.about-leader .leader-content h2 {
+    color: #ffd700;
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.about-leader .leader-content h4 {
+    color: #00c3ff;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.about-leader .leader-content p {
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+.about-team {
+    text-align: center;
+    background: rgba(10, 5, 25, 0.6);
+    border-radius: 16px;
+    padding: 40px;
+    margin-top: 50px;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .about-leader {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-leader .leader-content {
+        text-align: center;
+    }
+}
